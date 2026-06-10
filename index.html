@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PoliJardín – Jardines Polinizadores en Traspatio</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --verde-medio: #1e3a2f;
+      --verde-oscuro: #2d5a3d;
+      --verde-claro: #4a8c5c;
+      --crema: #f5f0e8;
+      --miel: #d4a843;
+      --miel-claro: #f0c96a;
+      --blanco: #fafaf7;
+      --gris-texto: #3a3a3a;
+      --gris-suave: #8a8a7a;
+      --fondo-seccion: #eef5ee;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--blanco);
+      color: var(--gris-texto);
+      max-width: 430px;
+      margin: 0 auto;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(160deg, var(--verde-oscuro) 0%, var(--verde-medio) 60%, var(--verde-claro) 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 0 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-circles {
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: rgba(212,168,67,0.12);
+      pointer-events: none;
+    }
+    .hero-bg-circles::after {
+      content: '';
+      position: absolute;
+      top: 60px; left: 60px;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: rgba(212,168,67,0.10);
+    }
+
+    .hero-badge {
+      position: absolute;
+      top: 56px; left: 28px;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    .hero-emoji-cluster {
+      position: absolute;
+      top: 80px; right: 28px;
+      font-size: 52px;
+      line-height: 1;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    .hero-content { padding: 0 28px; }
+
+    .hero-eyebrow {
+      color: var(--miel-claro);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-family: 'DM Serif Display', serif;
+      color: #fff;
+      font-size: 38px;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+    .hero-title em {
+      color: var(--miel-claro);
+      font-style: italic;
+    }
+
+    .hero-desc {
+      color: rgba(255,255,255,0.72);
+      font-size: 14px;
+      line-height: 1.65;
+      margin-bottom: 32px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--miel);
+      color: var(--verde-oscuro);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 14px 24px;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(212,168,67,0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(212,168,67,0.5); }
+    .hero-cta svg { width: 16px; height: 16px; }
+
+    .hero-stats {
+      display: flex;
+      gap: 24px;
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 26px;
+      color: var(--miel-claro);
+    }
+    .stat-label {
+      font-size: 10px;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* ── NAV ── */
+    .nav-tabs {
+      display: flex;
+      background: var(--blanco);
+      border-bottom: 2px solid #e8e8e0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .nav-tab {
+      flex: 1;
+      padding: 14px 8px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gris-suave);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav-tab.active {
+      color: var(--verde-medio);
+      border-bottom-color: var(--verde-medio);
+    }
+    .nav-tab span { display: block; font-size: 18px; margin-bottom: 3px; }
+
+    /* ── SECCIONES ── */
+    .section { display: none; padding: 28px 20px 80px; }
+    .section.active { display: block; }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 26px;
+      color: var(--verde-oscuro);
+      margin-bottom: 6px;
+    }
+    .section-sub {
+      font-size: 13px;
+      color: var(--gris-suave);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    /* ── CATÁLOGO ── */
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--fondo-seccion);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+    }
+    .search-bar input {
+      border: none;
+      background: transparent;
+      flex: 1;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      color: var(--gris-texto);
+      outline: none;
+    }
+    .search-bar input::placeholder { color: var(--gris-suave); }
+
+    .filter-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 20px;
+      scrollbar-width: none;
+    }
+    .filter-chips::-webkit-scrollbar { display: none; }
+    .chip {
+      white-space: nowrap;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--fondo-seccion);
+      color: var(--gris-suave);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .chip.active {
+      background: var(--verde-oscuro);
+      color: #fff;
+      border-color: var(--verde-oscuro);
+    }
+
+    .plant-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .plant-card {
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(30,58,47,0.08);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .plant-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(30,58,47,0.14); }
+
+    .plant-img {
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 52px;
+    }
+    .plant-info { padding: 12px 12px 14px; }
+    .plant-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 15px;
+      color: var(--verde-oscuro);
+      margin-bottom: 3px;
+    }
+    .plant-sci {
+      font-size: 10px;
+      font-style: italic;
+      color: var(--gris-suave);
+      margin-bottom: 8px;
+    }
+    .plant-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .plant-tag {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 10px;
+      background: var(--fondo-seccion);
+      color: var(--verde-medio);
+    }
+    .plant-tag.pol { background: #fff8e6; color: #b07d10; }
+
+    /* Modal planta */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10,25,18,0.65);
+      z-index: 200;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-overlay.open { display: flex; animation: fadeIn 0.2s; }
+    @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+
+    .modal-sheet {
+      background: #fff;
+      border-radius: 24px 24px 0 0;
+      width: 100%;
+      max-width: 430px;
+      padding: 28px 24px 48px;
+      animation: slideUp 0.3s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(60px); opacity:0 } to { transform: translateY(0); opacity:1 } }
+
+    .modal-handle {
+      width: 40px; height: 4px;
+      background: #ddd;
+      border-radius: 2px;
+      margin: 0 auto 20px;
+    }
+
+    .modal-top { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 20px; }
+    .modal-emoji { font-size: 64px; line-height: 1; }
+    .modal-names { flex: 1; }
+    .modal-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      color: var(--verde-oscuro);
+    }
+    .modal-sci { font-size: 12px; font-style: italic; color: var(--gris-suave); margin-bottom: 10px; }
+    .modal-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+    .modal-badge {
+      font-size: 11px; font-weight: 600;
+      padding: 4px 10px; border-radius: 12px;
+      background: var(--fondo-seccion); color: var(--verde-medio);
+    }
+
+    .modal-section-title {
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gris-suave);
+      margin-bottom: 10px; margin-top: 18px;
+    }
+    .modal-desc { font-size: 14px; line-height: 1.65; color: var(--gris-texto); }
+
+    .care-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .care-item {
+      background: var(--fondo-seccion);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .care-icon { font-size: 22px; margin-bottom: 6px; }
+    .care-label { font-size: 10px; font-weight: 600; color: var(--gris-suave); text-transform: uppercase; letter-spacing: 0.08em; }
+    .care-value { font-size: 13px; font-weight: 500; color: var(--verde-oscuro); margin-top: 2px; }
+
+    .modal-close {
+      display: block;
+      width: 100%;
+      margin-top: 24px;
+      padding: 14px;
+      background: var(--verde-oscuro);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+    }
+
+    /* ── GUÍA ── */
+    .guide-steps { display: flex; flex-direction: column; gap: 16px; }
+
+    .step-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(30,58,47,0.07);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .step-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: 28px;
+      color: var(--miel);
+      line-height: 1;
+      min-width: 32px;
+    }
+    .step-body {}
+    .step-title {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--verde-oscuro);
+      margin-bottom: 5px;
+    }
+    .step-text { font-size: 13px; color: var(--gris-suave); line-height: 1.6; }
+
+    .tip-box {
+      background: linear-gradient(135deg, #fff8e1, #fff3cd);
+      border-left: 4px solid var(--miel);
+      border-radius: 12px;
+      padding: 16px 16px 16px 18px;
+      margin-top: 20px;
+    }
+    .tip-box strong { color: var(--verde-oscuro); font-size: 13px; display: block; margin-bottom: 4px; }
+    .tip-box p { font-size: 13px; color: #7a6020; line-height: 1.55; }
+
+    /* ── MANTENIMIENTO ── */
+    .maint-calendar {
+      background: var(--verde-oscuro);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 22px;
+      color: #fff;
+    }
+    .cal-title { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 14px; }
+    .cal-months { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+    .cal-month {
+      text-align: center;
+      font-size: 11px;
+      padding: 8px 4px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    .cal-month.active { background: var(--miel); color: var(--verde-oscuro); font-weight: 700; }
+    .cal-month:hover { background: rgba(255,255,255,0.16); }
+
+    .task-list { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 1px 8px rgba(30,58,47,0.07);
+      cursor: pointer;
+    }
+    .task-check {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--verde-claro);
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.18s, border-color 0.18s;
+    }
+    .task-check.done { background: var(--verde-claro); border-color: var(--verde-claro); }
+    .task-check.done::after { content: '✓'; color: #fff; font-size: 12px; font-weight: 700; }
+
+    .task-info { flex: 1; }
+    .task-name { font-size: 14px; font-weight: 500; color: var(--verde-oscuro); }
+    .task-name.done { text-decoration: line-through; color: var(--gris-suave); }
+    .task-freq { font-size: 11px; color: var(--gris-suave); margin-top: 2px; }
+    .task-icon { font-size: 20px; }
+
+    /* ── ACERCA ── */
+    .about-header {
+      background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-medio));
+      border-radius: 20px;
+      padding: 28px 24px;
+      color: #fff;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+    .about-logo { font-size: 56px; margin-bottom: 12px; }
+    .about-app-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+    .about-tagline { font-size: 13px; color: rgba(255,255,255,0.65); }
+
+    .about-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(30,58,47,0.07);
+      margin-bottom: 14px;
+    }
+    .about-card-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gris-suave);
+      margin-bottom: 12px;
+    }
+    .about-card p { font-size: 14px; line-height: 1.65; color: var(--gris-texto); }
+
+    .team-list { display: flex; flex-direction: column; gap: 10px; }
+    .team-item { display: flex; align-items: center; gap: 12px; }
+    .team-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      background: var(--fondo-seccion);
+      flex-shrink: 0;
+    }
+    .team-name { font-size: 14px; font-weight: 500; color: var(--verde-oscuro); }
+    .team-role { font-size: 12px; color: var(--gris-suave); }
+
+    .version-tag {
+      text-align: center;
+      font-size: 12px;
+      color: var(--gris-suave);
+      margin-top: 20px;
+      padding-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero" id="hero">
+  <div class="hero-bg-circles"></div>
+  <span class="hero-badge">🌱 Proyecto Académico</span>
+  <div class="hero-emoji-cluster">🦋</div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Aplicación Móvil</p>
+    <h1 class="hero-title">Tu jardín<br><em>polinizador</em><br>en traspatio</h1>
+    <p class="hero-desc">Informa, guía y organiza la construcción y mantenimiento de jardines polinizadores. Planta a planta, paso a paso.</p>
+    <a href="#" class="hero-cta" onclick="openApp()">
+      Explorar la app
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </a>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">12</div>
+        <div class="stat-label">Plantas</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Pasos</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Módulos</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">🐝</div>
+        <div class="stat-label">Polinizadores</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NAVEGACIÓN ── -->
+<nav class="nav-tabs" id="mainNav">
+  <div class="nav-tab active" onclick="showSection('catalogo')"><span>🌸</span>Catálogo</div>
+  <div class="nav-tab" onclick="showSection('guia')"><span>📋</span>Guía</div>
+  <div class="nav-tab" onclick="showSection('mantenimiento')"><span>🗓️</span>Cuidado</div>
+  <div class="nav-tab" onclick="showSection('acerca')"><span>ℹ️</span>Acerca</div>
+</nav>
+
+<!-- ══ SECCIÓN: CATÁLOGO ══ -->
+<section class="section active" id="catalogo">
+  <h2 class="section-title">Catálogo de Plantas</h2>
+  <p class="section-sub">Elige las plantas ideales para tu jardín polinizador.</p>
+
+  <div class="search-bar">
+    <span>🔍</span>
+    <input type="text" placeholder="Buscar planta..." oninput="filterPlants(this.value)" />
+  </div>
+
+  <div class="filter-chips">
+    <div class="chip active" onclick="setFilter('todos',this)">Todas</div>
+    <div class="chip" onclick="setFilter('flor',this)">Flores</div>
+    <div class="chip" onclick="setFilter('hierba',this)">Hierbas</div>
+    <div class="chip" onclick="setFilter('arbusto',this)">Arbustos</div>
+    <div class="chip" onclick="setFilter('nativa',this)">Nativas</div>
+  </div>
+
+  <div class="plant-grid" id="plantGrid"></div>
+</section>
+
+<!-- ══ SECCIÓN: GUÍA ══ -->
+<section class="section" id="guia">
+  <h2 class="section-title">Cómo Construir tu Jardín</h2>
+  <p class="section-sub">Sigue estos pasos para crear un espacio que atraiga y nutra a los polinizadores.</p>
+
+  <div class="guide-steps">
+    <div class="step-card">
+      <div class="step-number">1</div>
+      <div class="step-body">
+        <div class="step-title">Elige el espacio</div>
+        <div class="step-text">Selecciona un área de al menos 2×2 m en tu traspatio con 6+ horas de sol directo al día. Verifica que el suelo drene bien.</div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-number">2</div>
+      <div class="step-body">
+        <div class="step-title">Prepara el suelo</div>
+        <div class="step-text">Mezcla tierra de jardín con composta en proporción 2:1. Elimina maleza y afloja el suelo hasta 30 cm de profundidad.</div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-number">3</div>
+      <div class="step-body">
+        <div class="step-title">Diseña la distribución</div>
+        <div class="step-text">Coloca plantas altas al norte, medianas al centro y rastreras al frente. Agrupa por colores para atraer más polinizadores.</div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-number">4</div>
+      <div class="step-body">
+        <div class="step-title">Siembra o trasplanta</div>
+        <div class="step-text">Planta en la tarde para evitar el estrés por calor. Riega inmediatamente después y cubre con mulch para retener humedad.</div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-number">5</div>
+      <div class="step-body">
+        <div class="step-title">Instala una fuente de agua</div>
+        <div class="step-text">Un plato poco profundo con piedras y agua limpia es suficiente. Cámbiala cada 2-3 días para evitar mosquitos.</div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-number">6</div>
+      <div class="step-body">
+        <div class="step-title">Observa y registra</div>
+        <div class="step-text">Fotografía las visitas de insectos y registra qué plantas son más visitadas. Esto guiará tus futuras siembras.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Consejo de experto</strong>
+    <p>Evita los pesticidas totalmente — muchos son letales para las abejas y mariposas. Usa en su lugar jabón de potasio o aceite de neem para plagas.</p>
+  </div>
+</section>
+
+<!-- ══ SECCIÓN: MANTENIMIENTO ══ -->
+<section class="section" id="mantenimiento">
+  <h2 class="section-title">Plan de Cuidado</h2>
+  <p class="section-sub">Lleva el seguimiento de las tareas de mantenimiento de tu jardín.</p>
+
+  <div class="maint-calendar">
+    <div class="cal-title">Mes actual</div>
+    <div class="cal-months" id="calMonths"></div>
+  </div>
+
+  <h3 style="font-size:13px;font-weight:700;color:var(--verde-oscuro);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:14px;">Tareas del mes</h3>
+  <div class="task-list" id="taskList"></div>
+</section>
+
+<!-- ══ SECCIÓN: ACERCA ══ -->
+<section class="section" id="acerca">
+  <div class="about-header">
+    <div class="about-logo">🌿</div>
+    <div class="about-app-name">PoliJardín</div>
+    <div class="about-tagline">Jardines Polinizadores en Traspatio</div>
+  </div>
+
+  <div class="about-card">
+    <div class="about-card-title">Propósito del Proyecto</div>
+    <p>Desarrollar una aplicación que permita informar, guiar y organizar la construcción y el mantenimiento de Jardines Polinizadores en Traspatio, fortaleciendo las competencias del módulo de desarrollo para dispositivos móviles.</p>
+  </div>
+
+  <div class="about-card">
+    <div class="about-card-title">Módulos de la Aplicación</div>
+    <div class="team-list">
+      <div class="team-item">
+        <div class="team-avatar">🌸</div>
+        <div><div class="team-name">Catálogo de Plantas</div><div class="team-role">Plantas con info y recomendaciones de cuidado</div></div>
+      </div>
+      <div class="team-item">
+        <div class="team-avatar">📋</div>
+        <div><div class="team-name">Guía de Construcción</div><div class="team-role">Pasos para crear el jardín desde cero</div></div>
+      </div>
+      <div class="team-item">
+        <div class="team-avatar">🗓️</div>
+        <div><div class="team-name">Plan de Cuidado</div><div class="team-role">Calendario y lista de tareas de mantenimiento</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-card">
+    <div class="about-card-title">Tecnologías Utilizadas</div>
+    <div class="team-list">
+      <div class="team-item"><div class="team-avatar">💻</div><div><div class="team-name">HTML5 + CSS3</div><div class="team-role">Estructura y diseño responsive</div></div></div>
+      <div class="team-item"><div class="team-avatar">⚡</div><div><div class="team-name">JavaScript Vanilla</div><div class="team-role">Lógica e interactividad</div></div></div>
+      <div class="team-item"><div class="team-avatar">📱</div><div><div class="team-name">Mobile-First Design</div><div class="team-role">Optimizado para smartphones</div></div></div>
+    </div>
+  </div>
+
+  <div class="version-tag">PoliJardín v1.0 · Proyecto Académico</div>
+</section>
+
+<!-- ── MODAL PLANTA ── -->
+<div class="modal-overlay" id="plantModal" onclick="closeModal(event)">
+  <div class="modal-sheet" id="modalContent">
+    <div class="modal-handle"></div>
+    <div class="modal-top">
+      <div class="modal-emoji" id="mEmoji"></div>
+      <div class="modal-names">
+        <div class="modal-name" id="mName"></div>
+        <div class="modal-sci" id="mSci"></div>
+        <div class="modal-badges" id="mBadges"></div>
+      </div>
+    </div>
+    <div class="modal-section-title">Descripción</div>
+    <div class="modal-desc" id="mDesc"></div>
+    <div class="modal-section-title">Cuidados esenciales</div>
+    <div class="care-grid" id="mCare"></div>
+    <button class="modal-close" onclick="document.getElementById('plantModal').classList.remove('open')">Cerrar</button>
+  </div>
+</div>
+
+<script>
+  // ── DATA ──
+  const plants = [
+    { id:1, emoji:'🌻', name:'Girasol', sci:'Helianthus annuus', tags:['flor','polinizador'], desc:'Planta de rápido crecimiento que atrae abejas y mariposas con sus grandes flores doradas. Excelente para bordear el jardín y proveer néctar abundante.', bg:'#fff8e1', care:{ sol:'6-8 h/día', agua:'Media', tierra:'Bien drenada', florece:'Verano-Otoño' } },
+    { id:2, emoji:'💜', name:'Lavanda', sci:'Lavandula angustifolia', tags:['arbusto','nativa','polinizador'], desc:'Arbusto aromático esencial para cualquier jardín polinizador. Sus flores violetas atraen abejas, mariposas y abejorros. Muy resistente a la sequía.', bg:'#f3e8ff', care:{ sol:'6+ h/día', agua:'Baja', tierra:'Arenosa', florece:'Primavera-Verano' } },
+    { id:3, emoji:'🌺', name:'Cempasúchil', sci:'Tagetes erecta', tags:['flor','nativa','polinizador'], desc:'Flor nativa mexicana con un olor característico que repele plagas mientras atrae polinizadores benéficos. Fácil de cultivar desde semilla.', bg:'#fff3e0', care:{ sol:'6 h/día', agua:'Media-baja', tierra:'Fértil', florece:'Todo el año' } },
+    { id:4, emoji:'🌿', name:'Albahaca', sci:'Ocimum basilicum', tags:['hierba','polinizador'], desc:'Hierba aromática que al florecer atrae abejas y mariposas. También sirve como compañera para ahuyentar plagas de otras plantas del jardín.', bg:'#e8f5e9', care:{ sol:'5+ h/día', agua:'Regular', tierra:'Rica en materia org.', florece:'Verano' } },
+    { id:5, emoji:'🌼', name:'Manzanilla', sci:'Matricaria chamomilla', tags:['flor','hierba','nativa'], desc:'Flor de uso medicinal que atrae insectos benéficos. Sus flores blancas con centro amarillo son un imán para abejas pequeñas y moscas polinizadoras.', bg:'#fffde7', care:{ sol:'4-6 h/día', agua:'Baja-media', tierra:'Ligera', florece:'Primavera' } },
+    { id:6, emoji:'🌹', name:'Rosa silvestre', sci:'Rosa canina', tags:['arbusto','nativa'], desc:'Rosal nativo que produce flores simples ideales para polinizadores. Sus escaramujos (frutos) alimentan aves en invierno, creando un ecosistema completo.', bg:'#fce4ec', care:{ sol:'6 h/día', agua:'Media', tierra:'Drenada', florece:'Primavera-Verano' } },
+    { id:7, emoji:'🟣', name:'Verbena', sci:'Verbena bonariensis', tags:['flor','polinizador'], desc:'Planta esbelta y airosa que produce racimos de flores lila. Es una de las más visitadas por mariposas monarca y otras especies migratorias.', bg:'#ede7f6', care:{ sol:'6+ h/día', agua:'Baja', tierra:'Pobre-media', florece:'Verano-Otoño' } },
+    { id:8, emoji:'🌱', name:'Romero', sci:'Salvia rosmarinus', tags:['arbusto','hierba','nativa'], desc:'Arbusto perenne aromático cuyas flores azuladas son muy apreciadas por las abejas en invierno, cuando escasean otras flores. Extremadamente resistente.', bg:'#e8f5e9', care:{ sol:'6+ h/día', agua:'Muy baja', tierra:'Pobre y seca', florece:'Invierno-Primavera' } },
+    { id:9, emoji:'🌷', name:'Amapola', sci:'Papaver rhoeas', tags:['flor','nativa'], desc:'Flor silvestre que produce gran cantidad de polen para abejas nativas. Sus pétalos rojos son llamativos y se reproducen fácilmente por semilla.', bg:'#ffebee', care:{ sol:'6 h/día', agua:'Baja', tierra:'Poco fértil', florece:'Primavera' } },
+    { id:10, emoji:'🍀', name:'Trébol blanco', sci:'Trifolium repens', tags:['hierba','nativa','polinizador'], desc:'Excelente planta tapizante y fijadora de nitrógeno que produce flores muy visitadas por abejas. Perfecto como suelo vivo entre otras plantas.', bg:'#e8f5e9', care:{ sol:'4-6 h/día', agua:'Media', tierra:'Cualquier tipo', florece:'Primavera-Verano' } },
+    { id:11, emoji:'🌸', name:'Cosmos', sci:'Cosmos bipinnatus', tags:['flor','polinizador'], desc:'Flor de origen mexicano que produce flores rosas, blancas y magenta durante meses. Muy atractiva para mariposas y abejas, y de fácil mantenimiento.', bg:'#fce4ec', care:{ sol:'6+ h/día', agua:'Baja', tierra:'Pobre', florece:'Verano-Otoño' } },
+    { id:12, emoji:'🟡', name:'Dalia', sci:'Dahlia pinnata', tags:['flor','nativa'], desc:'Planta nacional de México y fuente de néctar abundante. Las variedades de flor simple son las más accesibles para abejas y mariposas.', bg:'#fff8e1', care:{ sol:'6-8 h/día', agua:'Media-alta', tierra:'Fértil y húmeda', florece:'Verano-Otoño' } },
+  ];
+
+  let activeFilter = 'todos';
+  let searchQuery = '';
+
+  function renderPlants() {
+    const grid = document.getElementById('plantGrid');
+    const filtered = plants.filter(p => {
+      const matchFilter = activeFilter === 'todos' || p.tags.includes(activeFilter);
+      const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.sci.toLowerCase().includes(searchQuery.toLowerCase());
+      return matchFilter && matchSearch;
+    });
+    grid.innerHTML = filtered.map(p => `
+      <div class="plant-card" onclick="openPlant(${p.id})">
+        <div class="plant-img" style="background:${p.bg}">${p.emoji}</div>
+        <div class="plant-info">
+          <div class="plant-name">${p.name}</div>
+          <div class="plant-sci">${p.sci}</div>
+          <div class="plant-tags">
+            ${p.tags.map(t => `<span class="plant-tag ${t==='polinizador'?'pol':''}">${t}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `).join('');
+    if (filtered.length === 0) grid.innerHTML = '<p style="grid-column:span 2;text-align:center;color:var(--gris-suave);font-size:14px;padding:32px 0;">No se encontraron plantas.</p>';
+  }
+
+  function setFilter(f, el) {
+    activeFilter = f;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    renderPlants();
+  }
+
+  function filterPlants(val) {
+    searchQuery = val;
+    renderPlants();
+  }
+
+  function openPlant(id) {
+    const p = plants.find(x => x.id === id);
+    document.getElementById('mEmoji').textContent = p.emoji;
+    document.getElementById('mName').textContent = p.name;
+    document.getElementById('mSci').textContent = p.sci;
+    document.getElementById('mBadges').innerHTML = p.tags.map(t => `<span class="modal-badge">${t}</span>`).join('');
+    document.getElementById('mDesc').textContent = p.desc;
+    document.getElementById('mCare').innerHTML = [
+      ['☀️','Sol',p.care.sol],
+      ['💧','Riego',p.care.agua],
+      ['🌱','Suelo',p.care.tierra],
+      ['🌸','Floración',p.care.florece]
+    ].map(([icon,label,val]) => `<div class="care-item"><div class="care-icon">${icon}</div><div class="care-label">${label}</div><div class="care-value">${val}</div></div>`).join('');
+    document.getElementById('plantModal').classList.add('open');
+  }
+
+  function closeModal(e) {
+    if (e.target.id === 'plantModal') document.getElementById('plantModal').classList.remove('open');
+  }
+
+  // ── CALENDARIO ──
+  const months = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const tasksByMonth = {
+    0:['Planificar el diseño del jardín','Conseguir semillas y plantines','Preparar compostaje'],
+    1:['Preparar el suelo','Sembrar semillas de interior','Revisar herramientas'],
+    2:['Trasplantar plántulas','Primera siembra directa','Instalar sistema de riego'],
+    3:['Sembrar flores de verano','Controlar maleza','Revisar plagas'],
+    4:['Fertilizar con composta','Instalar tutores','Podar plantas leñosas'],
+    5:['Riego profundo semanal','Colectar semillas maduras','Monitorear polinizadores'],
+    6:['Mantener riego constante','Eliminar flores marchitas','Controlar plagas'],
+    7:['Sembrar para otoño','Revisar y reparar cercas','Colectar semillas'],
+    8:['Trasplantar bulbos','Preparar jardín para frío','Añadir mulch'],
+    9:['Plantar bulbos de primavera','Podar arbustos','Limpiar hojas caídas'],
+    10:['Cubrir plantas sensibles','Proteger raíces con mulch','Diseñar jardín siguiente año'],
+    11:['Revisar plan anual','Hacer inventario de semillas','Planificar nuevas especies'],
+  };
+
+  let selectedMonth = new Date().getMonth();
+  let doneTasks = {};
+
+  function renderCalendar() {
+    const cal = document.getElementById('calMonths');
+    cal.innerHTML = months.map((m, i) => `<div class="cal-month ${i===selectedMonth?'active':''}" onclick="selectMonth(${i})">${m}</div>`).join('');
+    renderTasks();
+  }
+
+  function selectMonth(i) {
+    selectedMonth = i;
+    renderCalendar();
+  }
+
+  function renderTasks() {
+    const list = document.getElementById('taskList');
+    const tasks = tasksByMonth[selectedMonth] || [];
+    list.innerHTML = tasks.map((t, i) => {
+      const key = `${selectedMonth}-${i}`;
+      const done = doneTasks[key];
+      return `
+        <div class="task-item" onclick="toggleTask('${key}',this)">
+          <div class="task-check ${done?'done':''}" id="chk-${key}"></div>
+          <div class="task-info">
+            <div class="task-name ${done?'done':''}" id="tname-${key}">${t}</div>
+            <div class="task-freq">${['Mensual','Semanal','Mensual'][i%3]}</div>
+          </div>
+          <div class="task-icon">${['🌱','💧','✂️','🔍','🌿'][i%5]}</div>
+        </div>`;
+    }).join('');
+  }
+
+  function toggleTask(key, el) {
+    doneTasks[key] = !doneTasks[key];
+    const chk = document.getElementById('chk-'+key);
+    const name = document.getElementById('tname-'+key);
+    chk.classList.toggle('done', doneTasks[key]);
+    name.classList.toggle('done', doneTasks[key]);
+  }
+
+  // ── NAVEGACIÓN ──
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelector(`[onclick="showSection('${id}')"]`).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function openApp() {
+    document.getElementById('hero').style.display = 'none';
+    document.getElementById('mainNav').scrollIntoView();
+  }
+
+  // ── INIT ──
+  renderPlants();
+  renderCalendar();
+</script>
+</body>
+</html>
